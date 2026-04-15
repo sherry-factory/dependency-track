@@ -1,0 +1,29 @@
+commands:
+  install: brew install openjdk@21 maven 2>/dev/null || true
+  build: |
+    export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    make build AGENT=1
+  compile: |
+    export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    mvn -B -q clean compile -P enhance,quick
+  test: |
+    export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    make test AGENT=1
+  test-single: |
+    export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    make test-single AGENT=1
+  lint: |
+    export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    make lint-java AGENT=1
+  typecheck: echo "N/A - Java compilation serves as typecheck"
+  dependency-resolve: |
+    export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    mvn -B dependency:resolve -P enhance,quick
+
+services: {}
