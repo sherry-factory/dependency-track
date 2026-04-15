@@ -46,7 +46,7 @@ import org.dependencytrack.util.NotificationUtil;
 
 import javax.json.Json;
 import javax.json.JsonObject;
-import javax.validation.Validator;
+import jakarta.validation.Validator;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.FormParam;

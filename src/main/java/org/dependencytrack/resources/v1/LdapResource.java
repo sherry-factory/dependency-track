@@ -40,7 +40,7 @@ import org.dependencytrack.resources.v1.vo.MappedLdapGroupRequest;
 import javax.naming.NamingException;
 import javax.naming.SizeLimitExceededException;
 import javax.naming.directory.DirContext;
-import javax.validation.Validator;
+import jakarta.validation.Validator;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.PUT;
