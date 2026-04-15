@@ -36,7 +36,7 @@ import org.json.JSONArray;
 import org.junit.ClassRule;
 import org.junit.Test;
 
-import javax.json.JsonArray;
+import jakarta.json.JsonArray;
 import jakarta.ws.rs.core.Response;
 import java.util.ArrayList;
 import java.util.Date;

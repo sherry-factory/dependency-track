@@ -23,7 +23,7 @@ import org.dependencytrack.model.ComponentAnalysisCache;
 
 import javax.jdo.PersistenceManager;
 import javax.jdo.Query;
-import javax.json.JsonObject;
+import jakarta.json.JsonObject;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;

@@ -85,7 +85,7 @@ import javax.jdo.FetchPlan;
 import javax.jdo.PersistenceManager;
 import javax.jdo.Query;
 import javax.jdo.Transaction;
-import javax.json.JsonObject;
+import jakarta.json.JsonObject;
 import java.security.Principal;
 import java.util.ArrayList;
 import java.util.Date;

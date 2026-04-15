@@ -27,7 +27,7 @@ import org.json.JSONObject;
 import org.junit.Assert;
 import org.junit.Test;
 
-import javax.json.JsonArray;
+import jakarta.json.JsonArray;
 import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.Date;

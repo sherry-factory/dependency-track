@@ -28,7 +28,7 @@ import org.junit.ClassRule;
 import org.junit.Test;
 import us.springett.owasp.riskrating.Level;
 
-import javax.json.JsonObject;
+import jakarta.json.JsonObject;
 import jakarta.ws.rs.core.Response;
 
 public class CalculatorResourceTest extends ResourceTest {

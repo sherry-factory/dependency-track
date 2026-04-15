@@ -50,7 +50,7 @@ import org.mockserver.matchers.Times;
 import org.mockserver.verify.VerificationTimes;
 
 import javax.jdo.Query;
-import javax.json.Json;
+import jakarta.json.Json;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.ArrayList;
