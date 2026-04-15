@@ -3,7 +3,7 @@ commands:
   build: |
     export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
     export PATH="$JAVA_HOME/bin:$PATH"
-    make build AGENT=1
+    mvn -B -q -Penhance,embedded-jetty -Dlogback.configuration.file=src/main/docker/logback.xml package
   compile: |
     export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
     export PATH="$JAVA_HOME/bin:$PATH"
@@ -11,15 +11,15 @@ commands:
   test: |
     export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
     export PATH="$JAVA_HOME/bin:$PATH"
-    make test AGENT=1
+    mvn -B -Penhance -Dcheckstyle.skip -Dcyclonedx.skip verify
   test-single: |
     export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
     export PATH="$JAVA_HOME/bin:$PATH"
-    make test-single AGENT=1
+    mvn -B test -Penhance -Dcheckstyle.skip -Dcyclonedx.skip -Dtest="$TEST"
   lint: |
     export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"
     export PATH="$JAVA_HOME/bin:$PATH"
-    make lint-java AGENT=1
+    mvn -B -q validate -Penhance
   typecheck: echo "N/A - Java compilation serves as typecheck"
   dependency-resolve: |
     export JAVA_HOME="$(brew --prefix openjdk@21 2>/dev/null || echo /opt/homebrew/opt/openjdk@21)"

@@ -1,0 +1,7 @@
+{
+  "milestone": "pom-config",
+  "overridden": true,
+  "overrideJustification": "Compilation failure is expected at this stage. The pom-config milestone updated dependencies to Jakarta EE 10 (Alpine 3.7.0, Jetty 12), but Java source files still use javax.* imports. Source migration happens in milestone 2 (java-sources). The POM changes are correct and dependency resolution succeeds. Additionally, the Makefile does not exist on the 4.11.7 branch - services.yaml has been updated to use direct Maven commands.",
+  "appliedUpdates": [],
+  "suggestedGuidanceUpdates": []
+}
