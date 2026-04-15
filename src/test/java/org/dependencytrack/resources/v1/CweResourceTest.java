@@ -29,7 +29,7 @@ import org.junit.Test;
 
 import javax.json.JsonArray;
 import javax.json.JsonObject;
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 
 public class CweResourceTest extends ResourceTest {
 
