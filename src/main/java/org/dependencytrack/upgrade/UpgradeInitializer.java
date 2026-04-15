@@ -36,8 +36,8 @@ import org.dependencytrack.persistence.QueryManager;
 
 import javax.jdo.JDOHelper;
 import javax.jdo.PersistenceManager;
-import javax.servlet.ServletContextEvent;
-import javax.servlet.ServletContextListener;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
 import java.util.HashSet;
 import java.util.Properties;
 import java.util.Set;

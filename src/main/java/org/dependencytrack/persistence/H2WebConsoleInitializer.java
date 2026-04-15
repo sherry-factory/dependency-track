@@ -23,10 +23,10 @@ import alpine.Config;
 import alpine.common.logging.Logger;
 import org.h2.server.web.WebServlet;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletContextEvent;
-import javax.servlet.ServletContextListener;
-import javax.servlet.ServletRegistration;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
+import jakarta.servlet.ServletRegistration;
 import java.util.Map;
 
 public class H2WebConsoleInitializer implements ServletContextListener {
