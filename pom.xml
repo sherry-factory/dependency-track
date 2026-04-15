@@ -118,6 +118,7 @@
         <lib.woodstox.version>6.6.2</lib.woodstox.version>
         <lib.junit-params.version>1.1.1</lib.junit-params.version>
         <lib.signpost-core.version>2.1.1</lib.signpost-core.version>
+        <lib.swagger-annotations.version>1.6.14</lib.swagger-annotations.version>
         <lib.httpclient.version>4.5.14</lib.httpclient.version>
         <lib.httpclient5.version>5.3.1</lib.httpclient5.version>
         <lib.log4j-over-slf4j.version>2.0.13</lib.log4j-over-slf4j.version>
@@ -172,6 +173,26 @@
             <groupId>us.springett</groupId>
             <artifactId>alpine-server</artifactId>
             <version>${lib.alpine.version}</version>
+        </dependency>
+        <!-- Jakarta Servlet API (provided by container at runtime, needed for compilation) -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- javax.servlet-api needed at compile time for H2 WebServlet (which still uses javax.servlet) -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Swagger v1 Annotations (used by REST resource classes) -->
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>${lib.swagger-annotations.version}</version>
         </dependency>
         <!-- CVSS Calculator -->
         <dependency>
@@ -557,7 +578,8 @@
                         <configuration>
                             <target>
                                 <copy file="${project.build.directory}/bom.json"
-                                      tofile="${project.build.directory}/${project.artifactId}/.well-known/sbom"/>
+                                      tofile="${project.build.directory}/${project.artifactId}/.well-known/sbom"
+                                      failonerror="false"/>
                             </target>
                         </configuration>
                         <goals>

@@ -243,7 +243,7 @@ public class TeamResource extends AlpineResource {
             @ApiParam(value = "The API key to regenerate", required = true)
             @PathParam("apikey") String apikey) {
         try (QueryManager qm = new QueryManager()) {
-            ApiKey apiKey = qm.getApiKey(apikey);
+            ApiKey apiKey = qm.getApiKeyByPublicId(apikey);
             if (apiKey != null) {
                 apiKey = qm.regenerateApiKey(apiKey);
                 return Response.ok(apiKey).build();
@@ -273,7 +273,7 @@ public class TeamResource extends AlpineResource {
             qm.getPersistenceManager().setProperty(PROPERTY_RETAIN_VALUES, "true");
 
             return qm.runInTransaction(() -> {
-                final ApiKey apiKey = qm.getApiKey(key);
+                final ApiKey apiKey = qm.getApiKeyByPublicId(key);
                 if (apiKey == null) {
                     return Response
                             .status(Response.Status.NOT_FOUND)
@@ -303,7 +303,7 @@ public class TeamResource extends AlpineResource {
             @ApiParam(value = "The API key to delete", required = true)
             @PathParam("apikey") String apikey) {
         try (QueryManager qm = new QueryManager()) {
-            final ApiKey apiKey = qm.getApiKey(apikey);
+            final ApiKey apiKey = qm.getApiKeyByPublicId(apikey);
             if (apiKey != null) {
                 qm.delete(apiKey);
                 return Response.status(Response.Status.NO_CONTENT).build();
@@ -329,7 +329,7 @@ public class TeamResource extends AlpineResource {
         if (Config.getInstance().getPropertyAsBoolean(Config.AlpineKey.ENFORCE_AUTHENTICATION)) {
             try (var qm = new QueryManager()) {
                 if (isApiKey()) {
-                    final var apiKey = qm.getApiKey(((ApiKey)getPrincipal()).getKey());
+                    final var apiKey = qm.getApiKeyByPublicId(((ApiKey)getPrincipal()).getKey());
                     final var team = apiKey.getTeams().stream().findFirst();
                     if (team.isPresent()) {
                         return Response.ok(new TeamSelfResponse(team.get())).build();

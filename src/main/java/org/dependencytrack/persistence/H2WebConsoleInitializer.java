@@ -21,7 +21,6 @@ package org.dependencytrack.persistence;
 
 import alpine.Config;
 import alpine.common.logging.Logger;
-import org.h2.server.web.WebServlet;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
@@ -56,8 +55,8 @@ public class H2WebConsoleInitializer implements ServletContextListener {
         LOGGER.warn("Building and exposing H2 web servlet to "+h2ConsolePath);
         LOGGER.warn("It should only be enabled for development purposes to avoid security risks related to production data leak.");
         ServletContext servletContext = event.getServletContext();
-        WebServlet h2WebServlet = new WebServlet();
-        ServletRegistration.Dynamic registration = servletContext.addServlet("h2Console", h2WebServlet);
+        // Register H2 WebServlet by class name since it still extends javax.servlet.http.HttpServlet
+        ServletRegistration.Dynamic registration = servletContext.addServlet("h2Console", "org.h2.server.web.WebServlet");
         registration.addMapping(h2ConsolePath+"/*");
         registration.setLoadOnStartup(1);
         // Production filter alteration : we rely here on the fact the Jetty server does not entirely respect Servlet 3.0 specs. See https://github.com/DependencyTrack/dependency-track/pull/2561
